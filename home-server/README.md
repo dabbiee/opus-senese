@@ -10,13 +10,22 @@ e altri servizi 24/7, accessibile da ovunque in modo sicuro.
 
 | Cosa | Modello consigliato | Prezzo indicativo |
 |---|---|---|
-| Router | **FRITZ!Box 4690** (WAN 10G, LAN 10G, 3× LAN 2,5G, Wi-Fi 7) | 300–350 € |
-| Server | **Ugreen DXP4800 Plus** (Pentium Gold 8505, 4 alloggi HDD, 2× M.2, 10GbE + 2,5GbE) | 600–700 € |
-| RAM | **+32 GB DDR5 SO-DIMM** (per le VM; supporta fino a 64 GB) | 80–100 € |
-| SSD sistema | **1× NVMe 1 TB** (sistema + VM) | 60–80 € |
-| Dischi dati | **2× HDD NAS 8 TB** (WD Red Plus / Seagate IronWolf) in mirroring | 350–450 € |
+Prezzi migliori trovati a novembre 2026 (da ricontrollare al momento dell'acquisto):
+
+| Cosa | Modello consigliato | Miglior prezzo trovato |
+|---|---|---|
+| Router | **FRITZ!Box 4690** (WAN 10G, LAN 10G, 3× LAN 2,5G, Wi-Fi 7) | 299,95 € (FRITZshop.it) |
+| Server | **Ugreen DXP4800 Plus** (Pentium Gold 8505, 8 GB inclusi, 4 alloggi HDD, 2× M.2, 10GbE + 2,5GbE) | 519,99 € (store Ugreen IT) |
+| SSD sistema | **1× NVMe 500 GB** (sistema + VM) | ~104 € |
+| Dischi dati | **2× Seagate IronWolf 8 TB ST8000VN004** in mirroring | ~2× 215 € (Trovaprezzi, sped. incl.) |
 | Cavo | 1× Cat6/Cat6a dal FRITZ!Box (LAN 10G) al server (porta 10G) | 10 € |
-| Backup esterno | Hetzner Storage Box o Backblaze B2 (~2 TB) | ~10–13 €/mese |
+| **Totale** | | **~1.365 €** |
+| RAM (dopo) | +32 GB DDR5 SO-DIMM, quando i prezzi scendono | oggi ~390 €+ |
+| Backup esterno | Hetzner Storage Box BX21 | ~13 €/mese |
+
+Nel 2026 RAM e SSD costano molto più del normale: si parte con gli 8 GB inclusi
+(bastano per Immich + Nextcloud + una VM leggera) e si aggiunge RAM più avanti.
+Compra i due HDD da venditori diversi, così vengono da lotti di produzione diversi.
 
 Perché 8 TB per 2 TB di dati: le foto crescono, Immich genera miniature e
 transcodifiche, e i dischi grandi costano poco di più per TB.
@@ -84,7 +93,7 @@ Non serve aprire porte: tutto l'accesso esterno passa da Tailscale.
 
 Crea la VM 100 da interfaccia Proxmox:
 
-- ISO: Debian 13 netinst · CPU: 4 core, tipo `host` · RAM: 12 GB
+- ISO: Debian 13 netinst · CPU: 4 core, tipo `host` · RAM: 6 GB (12 GB quando aggiungi RAM)
 - Disco 1: 64 GB su `local-lvm` (NVMe) → sistema
 - Disco 2: 3 TB su `tank` → dati (si può ingrandire in seguito)
 - Rete: `vmbr0`, IP fisso `192.168.178.20`
