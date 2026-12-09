@@ -1,0 +1,17 @@
+{
+  "name": "Babbo Natale Segreto",
+  "short_name": "Babbo Segreto",
+  "description": "Crea il tuo profilo, scrivi la wishlist (sotto i 20 €) e scopri a chi fare il regalo.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14231b",
+  "theme_color": "#b3261e",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

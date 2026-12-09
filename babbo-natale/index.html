@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Babbo Natale Segreto</title>
+<meta name="description" content="Profilo, interessi e wishlist sotto i 20 euro per il Babbo Natale segreto.">
+<meta name="theme-color" content="#b3261e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Babbo Segreto">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎅 Babbo Natale Segreto</h1>
+  <nav>
+    <button data-tab="profilo" class="on">Il mio profilo</button>
+    <button data-tab="gruppo">Organizza</button>
+  </nav>
+</header>
+
+<main>
+  <section id="ricevuto" hidden></section>
+
+  <section id="profilo">
+    <div id="installbox" hidden>
+      <span id="installtxt"></span>
+      <button id="installbtn" class="primary" hidden>Installa app</button>
+    </div>
+    <form id="form" autocomplete="off">
+      <label>Il tuo nome
+        <input id="nome" required maxlength="40" placeholder="Es. Giulia">
+      </label>
+      <label>I tuoi interessi
+        <textarea id="interessi" rows="3" maxlength="400" placeholder="Es. libri gialli, trekking, tè, giochi da tavolo"></textarea>
+      </label>
+      <label>Wishlist <small>(un desiderio per riga, max 5)</small>
+        <textarea id="wishlist" rows="5" maxlength="500" placeholder="Es.&#10;Un libro di Camilleri&#10;Calze natalizie&#10;Tisana allo zenzero"></textarea>
+      </label>
+      <label>Budget massimo: <b id="bval">20</b> €
+        <input id="budget" type="range" min="5" max="20" step="1" value="20">
+        <small>Il tetto è 20 €.</small>
+      </label>
+      <label>Allergie / cose da evitare <small>(facoltativo)</small>
+        <input id="evita" maxlength="120" placeholder="Es. niente dolci con frutta secca">
+      </label>
+      <button class="primary" type="submit">Salva profilo</button>
+      <p id="saved" class="ok" hidden>Profilo salvato su questo telefono ✔</p>
+    </form>
+    <div id="condividi" hidden>
+      <h2>Manda il profilo all'organizzatore</h2>
+      <p>Condividi questo link: contiene solo il tuo profilo.</p>
+      <button id="share" class="primary">Condividi profilo</button>
+      <button id="copy">Copia link</button>
+    </div>
+  </section>
+
+  <section id="gruppo" hidden>
+    <h2>Organizzatore</h2>
+    <p>Incolla i link dei profili che hai ricevuto (uno per riga), poi sorteggia.</p>
+    <textarea id="links" rows="5" placeholder="Incolla qui i link"></textarea>
+    <button id="aggiungi">Aggiungi partecipanti</button>
+    <ul id="lista"></ul>
+    <button id="sorteggia" class="primary" hidden>🎁 Sorteggia</button>
+    <div id="risultati"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
